@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Comercial | Estrutura Comercial de Elite para Empresas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-principal: #0B0F19;
+            --bg-card: #131A2E;
+            --primaria: #00F2FE;
+            --secundaria: #4FACFE;
+            --texto-claro: #F8FAFC;
+            --texto-mutado: #94A3B8;
+            --borda: rgba(255, 255, 255, 0.05);
+            --gradiente: linear-gradient(135deg, var(--primaria) 0%, var(--secundaria) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradiente);
+            color: #000;
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primaria);
+            color: var(--texto-claro);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primaria);
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--borda);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 25, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradiente);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .badge {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: var(--primaria);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: var(--gradiente);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--texto-mutado);
+            max-width: 760px;
+            margin: 0 auto 40px;
+        }
+
+        /* Seção O Ecossistema (Features) */
+        .features {
+            padding: 80px 0;
+            background: rgba(19, 26, 46, 0.4);
+            border-top: 1px solid var(--borda);
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            color: var(--texto-mutado);
+            font-size: 18px;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .card-feature {
+            background: var(--bg-card);
+            border: 1px solid var(--borda);
+            padding: 40px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card-feature:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 242, 254, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primaria);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .card-feature h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card-feature p {
+            color: var(--texto-mutado);
+            font-size: 15px;
+        }
+
+        /* Nova Seção: Workflow / Telas Internas */
+        .workflow {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .workflow-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .workflow-step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .workflow-step:nth-child(even) {
+            direction: rtl;
+        }
+
+        .workflow-step:nth-child(even) .workflow-info {
+            direction: ltr;
+        }
+
+        .workflow-info h3 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--texto-claro);
+        }
+
+        .workflow-info h3 span {
+            color: var(--primaria);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .workflow-info p {
+            color: var(--texto-mutado);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Mockup de Tela Tecnológica */
+        .screen-mockup {
+            background: #080C16;
+            border: 2px solid var(--borda);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradiente);
+        }
+
+        .mockup-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 12px;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mockup-content {
+            font-family: monospace;
+            font-size: 13px;
+            color: #A0AEC0;
+        }
+
+        .mockup-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 6px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 4px;
+            border-left: 2px solid transparent;
+        }
+
+        .mockup-row.active {
+            border-left-color: var(--primaria);
+            background: rgba(0, 242, 254, 0.05);
+            color: var(--texto-claro);
+        }
+
+        .mockup-badge {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--primaria);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        /* Planos de Assinatura */
+        .pricing {
+            padding: 100px 0;
+        }
+
+        .grid-pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            align-items: stretch;
+            margin-top: 40px;
+        }
+
+        .card-price {
+            background: var(--bg-card);
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card-price.premium {
+            border: 2px solid var(--primaria);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+            transform: scale(1.03);
+        }
+
+        .tag-premium {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradiente);
+            color: #000;
+            padding: 6px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .price-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .price-header p {
+            color: var(--texto-mutado);
+            font-size: 14px;
+            min-height: 44px;
+        }
+
+        .price-value {
+            margin: 32px 0;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--texto-claro);
+        }
+
+        .price-value span {
+            font-size: 16px;
+            color: var(--texto-mutado);
+            font-weight: 400;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .price-list li {
+            margin-bottom: 16px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            color: #E2E8F0;
+        }
+
+        .price-list li::before {
+            content: "✓";
+            color: var(--primaria);
+            font-weight: bold;
+            margin-right: 12px;
+            width: 16px;
+        }
+
+        .price-list li.disabled {
+            color: #64748B;
+            text-decoration: line-through;
+        }
+
+        .price-list li.disabled::before {
+            content: "✕";
+            color: #64748B;
+        }
+
+        .price-list li strong {
+            color: var(--primaria);
+        }
+
+        /* Quem Somos */
+        .about {
+            padding: 100px 0;
+            background: rgba(19, 26, 46, 0.4);
+            border-top: 1px solid var(--borda);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .about p {
+            font-size: 18px;
+            color: var(--texto-mutado);
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        /* Novo Footer Estruturado */
+        footer {
+            background-color: #080B12;
+            border-top: 1px solid var(--borda);
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--texto-claro);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col p {
+            color: var(--texto-mutado);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--texto-mutado);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primaria);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--borda);
+            padding-top: 30px;
+            text-align: center;
+            color: var(--texto-mutado);
+            font-size: 14px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 38px; letter-spacing: -1px; }
+            .hero p { font-size: 16px; }
+            .card-price.premium { transform: none; }
+            .grid-pricing { gap: 40px; }
+            .footer-grid { text-align: center; }
+            .workflow-step { grid-template-columns: 1fr; gap: 24px; }
+            .workflow-step:nth-child(even) { direction: ltr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">ATLAS COMERCIAL</div>
+            <a href="https://wa.me/5569984713784?text=Quero%20conhecer%20o%20Atlas%20Comercial" class="btn" style="padding: 10px 20px; font-size: 14px;">Falar com Especialista</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">O Fim das Empresas Sem Vendas</div>
+            <h1>Ser excelente no técnico não serve para nada se você <span>não sabe vender.</span></h1>
+            <p>Mais de 80% das empresas quebram antes dos 5 anos por falta de organização comercial. Você não precisa de mais ferramentas desconectadas, você precisa de um processo previsível de tração. Conheça a máquina definitiva de prospecção e fechamento.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="#planos" class="btn">Garantir Meu Acesso</a>
+                <a href="#ecossistema" class="btn btn-outline">Como Funciona</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecossistema Section -->
+    <section class="features" id="ecossistema">
+        <div class="container">
+            <div class="section-title">
+                <h2>A única estrutura que sua empresa precisa</h2>
+                <p>Tudo integrado em uma única tela, desenhado para quem precisa vender serviços de alto valor.</p>
+            </div>
+            <div class="grid-features">
+                <div class="card-feature">
+                    <div class="icon-box">01</div>
+                    <h3>Plano de Negócios Dinâmico</h3>
+                    <p>Chega de metas abstratas. Crie um plano de ação claro, com estabelecimento de objetivos e metas contextualizados à sua realidade de mercado.</p>
+                </div>
+                <div class="card-feature">
+                    <div class="icon-box">02</div>
+                    <h3>Base Federal Inteligente</h3>
+                    <p>Acesse dados reais da Receita Federal para filtrar empresas do seu segmento ideal e fazer cold calls cirúrgicas, oferecendo o serviço certo para quem precisa.</p>
+                </div>
+                <div class="card-feature">
+                    <div class="icon-box">03</div>
+                    <h3>CRM com WhatsApp</h3>
+                    <p>Gerencie sua captação sem perder o timing. Uma esteira comercial visual integrada com o WhatsApp para acelerar o contato e a retenção.</p>
+                </div>
+                <div class="card-feature">
+                    <div class="icon-box">04</div>
+                    <h3>Contratos & Propostas</h3>
+                    <p>Emita propostas comerciais magnéticas, contratos de prestação de serviços jurídicos e configure cadências automáticas de follow-up.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova Seção: Fluxo de Trabalho & Telas em Ação -->
+    <section class="workflow" id="fluxo">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Fluxo de Trabalho da Sua Próxima Venda</h2>
+                <p>Veja como é simples e lógico executar a engenharia comercial da sua empresa dentro da plataforma.</p>
+            </div>
+
+            <div class="workflow-timeline">
+                <!-- Passo 1 -->
+                <div class="workflow-step">
+                    <div class="workflow-info">
+                        <h3><span>Passo 01</span>Planejamento de Metas</h3>
+                        <p>A plataforma lê o seu segmento técnico e gera instantaneamente o seu Plano de Negócios estratégico. A partir dele, objetivos trimestrais e metas de vendas diárias são estabelecidas de forma contextualizada.</p>
+                    </div>
+                    <div class="screen-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot" style="background:#FF5F56;"></div>
+                            <div class="mockup-dot" style="background:#FFBD2E;"></div>
+                            <div class="mockup-dot" style="background:#27C93F;"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-row active"><span>> [Painel] Gerador de Plano de Negócios Ativo</span></div>
+                            <div class="mockup-row"><span>Meta Anual Estimada:</span><strong style="color:var(--primaria)">R$ 350.000,00</strong></div>
+                            <div class="mockup-row"><span>Esforço Diário Sugerido:</span><span>15 Cold Calls / dia</span></div>
+                            <div class="mockup-row"><span>Status dos Objetivos:</span><span class="mockup-badge">Estruturado</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="workflow-step">
+                    <div class="workflow-info">
+                        <h3><span>Passo 02</span>Mineração de Leads B2B</h3>
+                        <p>Utilize filtros inteligentes cruzando os dados em tempo real da Receita Federal. Encontre CNPJs ativos na sua região ou setor exato, com capital social ideal, prontos para receber sua ligação de prospecção.</p>
+                    </div>
+                    <div class="screen-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot" style="background:#FF5F56;"></div>
+                            <div class="mockup-dot" style="background:#FFBD2E;"></div>
+                            <div class="mockup-dot" style="background:#27C93F;"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-row"><span>Filtro: CNAE 6201-5 (Desenvolvimento de Software)</span></div>
+                            <div class="mockup-row active"><span>Lead Encontrado: Tech Rondônia LTDA</span><span class="mockup-badge">Selecionado</span></div>
+                            <div class="mockup-row"><span>Contato Vinculado:</span><span>(69) 99231-XXXX</span></div>
+                            <div class="mockup-row"><span>Ação Disponível:</span><span style="color:#27C93F">[Discar Cold Call]</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="workflow-step">
+                    <div class="workflow-info">
+                        <h3><span>Passo 03</span>Conexão e Negociação via WhatsApp</h3>
+                        <p>Com um clique, o lead minerado é enviado para o seu funil de CRM visual. Os gatilhos e scripts de abordagem abrem o chat do WhatsApp Web nativo instantaneamente para documentar cada avanço da proposta.</p>
+                    </div>
+                    <div class="screen-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot" style="background:#FF5F56;"></div>
+                            <div class="mockup-dot" style="background:#FFBD2E;"></div>
+                            <div class="mockup-dot" style="background:#27C93F;"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-row active"><span>Pipeline de Vendas (Kanban)</span></div>
+                            <div class="mockup-row"><span>[Sem Contato]</span><span>Lead Iniciado</span></div>
+                            <div class="mockup-row active"><span>[Em Atendimento]</span><span>Disparando script WhatsApp...</span></div>
+                            <div class="mockup-row"><span>[Proposta Enviada]</span><span>Aguardando Retorno</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="workflow-step">
+                    <div class="workflow-info">
+                        <h3><span>Passo 04</span>Fechamento e Cadência</h3>
+                        <p>Gere propostas comerciais e contratos profissionais pré-configurados em segundos. Se o cliente hesitar, o mecanismo de cadência avisa o dia e a hora exata de reaquecer o lead para evitar que ele esfrie.</p>
+                    </div>
+                    <div class="screen-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dot" style="background:#FF5F56;"></div>
+                            <div class="mockup-dot" style="background:#FFBD2E;"></div>
+                            <div class="mockup-dot" style="background:#27C93F;"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-row"><span>Contrato de Prestação de Serviços</span><span class="mockup-badge" style="background:rgba(39,201,63,0.2);color:#27C93F">Gerado</span></div>
+                            <div class="mockup-row active"><span>Próximo Alerta de Follow-up:</span><span>Em 48 horas via WhatsApp</span></div>
+                            <div class="mockup-row"><span>Histórico do Lead:</span><span>Proposta visualizada às 14:22</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos Section -->
+    <section class="pricing" id="planos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Assinaturas Desenhadas Para o Seu Momento</h2>
+                <p>Escolha o nível de aceleração que sua operação comercial exige hoje.</p>
+            </div>
+            
+            <div class="grid-pricing">
+                <!-- Plano Essencial -->
+                <div class="card-price">
+                    <div class="price-header">
+                        <h3>Essencial</h3>
+                        <p>Para quem está estruturando o primeiro processo de prospecção.</p>
+                    </div>
+                    <div class="price-value">R$ 147<span>/mês</span></div>
+                    <ul class="price-list">
+                        <li>Gerador de Plano de Negócios e Metas</li>
+                        <li>CRM Integrado ao WhatsApp</li>
+                        <li>Emissão de Propostas e Contratos</li>
+                        <li>Cadência básica de Follow-up</li>
+                        <li><strong>Apenas 50 consultas/mês</strong> na Base RF</li>
+                    </ul>
+                    <a href="https://wa.me/5569984713784?text=Quero%20assinar%20o%20Plano%20Essencial%20do%20Atlas%20Comercial" class="btn btn-outline">Assinar Essencial</a>
+                </div>
+
+                <!-- Plano Pro -->
+                <div class="card-price premium">
+                    <div class="tag-premium">Mais Vendido</div>
+                    <div class="price-header">
+                        <h3>Pro</h3>
+                        <p>Para empresas que buscam tração forte e previsibilidade de caixa.</p>
+                    </div>
+                    <div class="price-value">R$ 297<span>/mês</span></div>
+                    <ul class="price-list">
+                        <li><strong>Tudo do Essencial</strong></li>
+                        <li>Gerador de Plano Avançado</li>
+                        <li>Cadência Inteligente de Follow-up Dinâmico</li>
+                        <li>Dashboard de Métricas Comerciais</li>
+                        <li><strong>Até 500 consultas/mês</strong> na Base RF</li>
+                    </ul>
+                    <a href="https://wa.me/5569984713784?text=Quero%20assinar%20o%20Plano%20Pro%20do%20Atlas%20Comercial" class="btn">Assinar Pro</a>
+                </div>
+
+                <!-- Plano Advanced -->
+                <div class="card-price">
+                    <div class="price-header">
+                        <h3>Advanced</h3>
+                        <p>Escala máxima para empresas que querem dominar o mercado.</p>
+                    </div>
+                    <div class="price-value">R$ 497<span>/mês</span></div>
+                    <ul class="price-list">
+                        <li><strong>Tudo do Plano Pro</strong></li>
+                        <li>Suporte Prioritário VIP</li>
+                        <li>Multi-contas de WhatsApp no CRM</li>
+                        <li><strong>Consultas ILIMITADAS</strong> na Base RF</li>
+                        <li>Ambiente de Aprendizado Online (Marketing/Vendas)</li>
+                    </ul>
+                    <a href="https://wa.me/5569984713784?text=Quero%20assinar%20o%20Plano%20Advanced%20do%20Atlas%20Comercial" class="btn btn-outline">Assinar Advanced</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>Por trás do Atlas Comercial</h2>
+                <p>Nascemos no mercado real. Cansamos de assistir profissionais extremamente técnicos, cirúrgicos e brilhantes fecharem as portas de suas empresas puramente por não dominarem o jogo do comercial. Produto bom que não vende vira estoque ou falência.</p>
+                <p>O Atlas Comercial é uma iniciativa nascida dessa indignação. Compilamos a exata estrutura de processos, dados governamentais e tecnologia de conversão necessários para transformar qualquer prestador de serviço técnico em um verdadeiro tracionador de negócios.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Novo Footer Completo -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Coluna Logo & Resumo -->
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">ATLAS COMERCIAL</div>
+                    <p>Acelerando a tração e a inteligência de vendas para negócios essencialmente técnicos.</p>
+                </div>
+                <!-- Coluna Sede & Contato -->
+                <div class="footer-col">
+                    <h4>Sede & Contato</h4>
+                    <p>Porto Velho – Rondônia – Brasil</p>
+                    <p>contato@conectcorp.com.br</p>
+                    <p>+55 (69) 98471-3784</p>
+                </div>
+                <!-- Coluna Mapa do Site -->
+                <div class="footer-col">
+                    <h4>Mapa do Site</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#ecossistema">O Ecossistema</a></li>
+                        <li><a href="#fluxo">Como Funciona</a></li>
+                        <li><a href="#planos">Planos de Assinatura</a></li>
+                        <li><a href="https://wa.me/5569984713784?text=Quero%20falar%20com%20o%20suporte">Suporte Comercial</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Atlas Comercial. Uma iniciativa Conectcorp. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
